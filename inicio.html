@@ -36,14 +36,11 @@
       }
     }
  
-    AFRAME.registerComponent('carta', {
-      schema: { valor: { type: 'int' } },
-      init: function() {
-        this.volteada = false;
-        this.el.addEventListener('click', () => {
-          if (bloqueado || this.volteada || this.el === primera || tiempoRestante <= 0) return;
-         
-          iniciarTiempo();
+   AFRAME.registerComponent('detector-joystick', {
+    init: function () {
+      // Escuchamos el evento de presionar el joystick hacia abajo (clic)
+      this.el.addEventListener('thumbstickdown', function (evt) {
+        console.log('¡Joystick presionado!');
           reproducirSonido('#snd-flip');
           this.voltear();
          
@@ -166,6 +163,12 @@
       </a-cursor>
     </a-camera>
  
+<a-scene>
+  <a-entity oculus-touch-controls="hand: left" detector-joystick></a-entity>
+  
+  <a-entity oculus-touch-controls="hand: right" detector-joystick></a-entity>
+</a-scene>
+
     <a-text id="vidas" value="Vidas: 7" position="-2.5 3.5 -3" color="#FF5252" width="8" font="monoid"></a-text>
     <a-text id="timer" value="Tiempo: 45s" position="0.8 3.5 -3" color="#69F0AE" width="8" font="monoid"></a-text>
    
